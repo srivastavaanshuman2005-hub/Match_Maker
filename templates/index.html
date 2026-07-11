@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verification</title>
+</head>
+<body>
+
+    <h1>Person 1</h1>
+    Name: <input type="text" id="name1"><br>
+    Age: <input type="number" id="age1"><br>
+    Gender: <input type="text" id="gender1"><br>
+    Hobbies: <input type="text" id="hobbies1"><br>
+
+    <h1>Person 2</h1>
+    Name: <input type="text" id="name2"><br>
+    Age: <input type="number" id="age2"><br>
+    Gender: <input type="text" id="gender2"><br>
+    Hobbies: <input type="text" id="hobbies2"><br>
+
+    <br>
+    <button onclick="sendData()">Check</button>
+
+    <h2>Result: <span id="resultText">-</span></h2>
+
+    <script>
+        function sendData() {
+            const payload = {
+                name1: document.getElementById("name1").value,
+                age1: document.getElementById("age1").value,
+                gender1: document.getElementById("gender1").value,
+                hobbies1: document.getElementById("hobbies1").value,
+
+                name2: document.getElementById("name2").value,
+                age2: document.getElementById("age2").value,
+                gender2: document.getElementById("gender2").value,
+                hobbies2: document.getElementById("hobbies2").value
+            };
+
+            fetch("/run_algorithm", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("resultText").innerText = data.result;
+            });
+        }
+    </script>
+
+</body>
+</html>
